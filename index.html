@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بريف الماركتينج — Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#8DC63F;--green-dark:#6FA82F;
+  --purple:#3B1F6E;--purple-deep:#2A1550;
+  --ink:#221B33;--muted:#6B6577;
+  --paper:#FAF9F6;--panel:#F1EFEA;--line:#E1DED7;
+  --danger:#C0392B;--radius:2px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Tajawal,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Hero — نفس بريف اللوجو */
+.hero{direction:ltr;display:flex;min-height:190px;position:relative;overflow:hidden}
+.hero-green{direction:rtl;flex:1 1 62%;background:var(--green);display:flex;flex-direction:column;justify-content:center;padding:28px 48px 28px 40px;position:relative;z-index:1}
+.hero-green::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:54px;background:var(--green);clip-path:polygon(0 0,100% 0,0 100%);z-index:2}
+.hero-purple{direction:rtl;flex:1 1 38%;background:var(--purple);display:flex;align-items:center;justify-content:center;padding:28px 40px}
+.hero-eyebrow{color:rgba(34,27,51,.72);font-size:14px;font-weight:700;letter-spacing:.02em}
+.hero-title{color:var(--purple-deep);font-size:clamp(24px,3.4vw,40px);font-weight:900;margin:2px 0 0;line-height:1.15;max-width:16ch}
+.hero-sub{color:rgba(34,27,51,.75);font-size:14px;margin:10px 0 0;max-width:46ch}
+.logo{text-align:center;color:#fff}
+.logo-word{font:600 30px/1.1 Inter,sans-serif;letter-spacing:-.6px;direction:ltr}
+.logo-tag{font-size:11px;letter-spacing:1.32px;margin-top:4px;direction:ltr;text-transform:uppercase}
+@media(max-width:760px){
+  .hero{flex-direction:column-reverse;min-height:0}
+  .hero-green{padding:24px 20px}
+  .hero-green::after{display:none}
+  .hero-purple{padding:18px 20px}
+}
+
+/* Layout */
+.wrap{max-width:960px;margin:0 auto;padding:36px 20px 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);padding:18px 12px;gap:14px}}
+
+/* Rail */
+.rail{position:sticky;top:24px}
+.rail-line{position:absolute;top:14px;bottom:14px;right:13px;width:2px;background:var(--line)}
+.step-item{position:relative;display:flex;align-items:flex-start;gap:14px;padding:12px 0;cursor:pointer;opacity:.5;background:none;border:0;font:inherit;color:inherit;text-align:start;width:100%}
+.step-item.active{opacity:1}.step-item.past{opacity:.85}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink);z-index:1}
+.step-item.active .step-num{border-color:var(--purple);color:var(--purple);background:#fff}
+.step-item.past .step-num{border-color:var(--green-dark);background:var(--green);color:#fff}
+.step-label{font-size:14.5px;font-weight:500;padding-top:4px}
+.step-item.active .step-label{font-weight:700;color:var(--purple)}
+.mbar{display:none;height:4px;background:var(--line)}
+.mbar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+@media(max-width:760px){.rail{display:none}.mbar{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-green">
+    <div class="hero-eyebrow">MARKETING BRIEF · بريف الماركتينج</div>
+    <h1 class="hero-title">قولنا عن شركتك وطريقة شغلك</h1>
+    <p class="hero-sub">املا البيانات دي عشان نفهم البزنس بتاعك كويس ونبنيلك خطة ماركتينج تجيب عملاء فعلًا. بيستغرق حوالي ١٠ دقايق، وإجاباتك بتتحفظ أول بأول.</p>
+  </div>
+  <div class="hero-purple">
+    <div class="logo"><div class="logo-word">Sign up</div><div class="logo-tag">Marketing &amp; Advertising Agency</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="rail"><div class="rail-line"></div><div id="rail"></div></aside>
+
+<style>
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.card-head{padding:22px 26px 0}
+.kicker{font-size:12.5px;color:var(--green-dark);font-weight:700}
+.card-head h2{margin:4px 0;font-size:22px;font-weight:900;color:var(--purple-deep)}
+.card-head p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.card-body{padding:6px 26px 26px}
+@media(max-width:760px){.card-head{padding:18px 16px 0}.card-body{padding:6px 16px 20px}}
+.step{display:none}.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.f{margin-top:16px}
+.f>label,.f>.lbl{display:block;font-size:14.5px;font-weight:700;margin-bottom:7px}
+.req{color:var(--danger)}
+.optl{font-size:12px;font-weight:400;color:var(--muted);margin-inline-start:4px}
+.hint{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--purple);background:#fff;box-shadow:inset 0 0 0 1px var(--purple)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:10px 8px;text-align:center;font-size:14px;font-weight:500;cursor:pointer;user-select:none}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice:has(input:checked){border-color:var(--purple);background:#fff;box-shadow:inset 0 0 0 1px var(--purple);color:var(--purple-deep);font-weight:700}
+.choice:has(input:focus-visible){outline:2px solid var(--green-dark);outline-offset:2px}
+.other{margin-top:8px;display:none}
+.f:has(input[value="أخرى"]:checked) .other{display:block}
+.msg{display:none;color:var(--danger);font-size:12.5px;margin-top:5px}
+.f.err .msg{display:block}
+.f.err input,.f.err textarea,.f.err .choice{border-color:var(--danger)}
+
+.navcard{margin-top:18px;padding:18px 26px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:760px){.navcard{padding:14px 16px}}
+.btn{border:none;border-radius:var(--radius);padding:11px 22px;min-height:44px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:var(--purple);color:#fff}.btn-primary:hover{background:var(--purple-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn-ghost:hover{background:var(--panel)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-wa{background:var(--green);color:var(--purple-deep)}.btn-wa:hover{background:var(--green-dark);color:#fff}
+.btn-copy{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--green-dark);outline-offset:2px}
+</style>
+
+  <div>
+    <div class="card" id="formCard">
+      <div class="mbar"><i id="mbar"></i></div>
+      <form id="brief" novalidate>
+        <div id="steps"></div>
+        <section class="step" data-review>
+          <div class="card-head"><div class="kicker" id="revKicker"></div><h2>مراجعة وإرسال</h2><p>راجع الإجابات، ولو في حاجة محتاجة تتعدل اضغط "تعديل".</p></div>
+          <div class="card-body">
+            <div id="summary"></div>
+            <div class="sendbox">
+              <button type="button" class="btn btn-primary" id="sendBtn">إرسال البريف</button>
+              <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">إرسال على واتساب</a>
+              <button type="button" class="btn btn-copy" id="copyBtn">نسخ الملخص</button>
+            </div>
+            <p id="sendMsg" class="sendmsg" role="status"></p>
+          </div>
+        </section>
+      </form>
+    </div>
+
+<style>
+.sum-sec{border:1px solid var(--line);margin-top:12px}
+.sum-sec h3{margin:0;padding:9px 14px;background:var(--panel);font-size:15px;font-weight:700;color:var(--purple-deep);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sum-sec h3 button{font:inherit;font-size:13px;font-weight:700;color:var(--green-dark);background:none;border:0;cursor:pointer;min-height:32px}
+.sum-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}
+.sum-row b{color:var(--muted);font-weight:500}
+.sum-row span{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.sum-row{grid-template-columns:minmax(0,1fr);gap:0}}
+.sendbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sendmsg{min-height:22px;font-weight:700;font-size:14px;margin:12px 0 0}
+.sendmsg.bad{color:var(--danger)}
+.donebox{display:none;padding:48px 26px;text-align:center}
+.donebox.on{display:block}
+.donebox .ok{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font:900 30px Inter,sans-serif}
+.donebox h2{margin:0 0 6px;font-size:24px;font-weight:900;color:var(--purple-deep)}
+.donebox p{margin:0 auto;color:var(--muted);max-width:44ch}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px 36px}
+</style>
+
+    <div class="card navcard" id="navCard">
+      <button type="button" class="btn btn-ghost" id="prevBtn">السابق</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">التالي</button>
+    </div>
+
+    <div class="card donebox" id="doneBox">
+      <div class="ok">✓</div>
+      <h2>البريف وصلنا، شكرًا!</h2>
+      <p>فريق Sign up هيراجع الإجابات ويتواصل معاك في أقرب وقت بخطة مبدئية.</p>
+    </div>
+  </div>
+</div>
+
+<footer>Sign up — Marketing &amp; Advertising Agency</footer>
+
+<script>
+{
+/* ===== الإعدادات ===== */
+// حطي هنا لينك الـ Web App بتاع Google Apps Script بعد الـ Deploy
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxN7lhzLpfEpKfPcCj7bet1Ixi9gg6FApmH7XgG-R8eW71aQdsgNcEumSen530rAafk/exec";
+// رقم واتساب الوكالة بالصيغة الدولية من غير + (مثال: 201001234567)
+const WHATSAPP = "";
+
+const STEPS = [
+ {t:"بيانات العميل", s:"بيانات التواصل الأساسية.", f:[
+  {id:"status",l:"حالة العميل",type:"radio",o:["عميل جديد","عميل حالي"]},
+  {id:"date",l:"التاريخ",type:"date"},
+  {id:"name",l:"اسم المسؤول",type:"text",req:1,half:1},
+  {id:"title",l:"المسمى الوظيفي",type:"text",half:1,ph:"مثال: صاحب الشركة، مدير المبيعات"},
+  {id:"company",l:"اسم الشركة",type:"text",req:1,half:1},
+  {id:"city",l:"المدينة / المحافظة",type:"text",half:1},
+  {id:"mobile",l:"الموبايل / واتساب",type:"tel",req:1,half:1},
+  {id:"email",l:"الإيميل",type:"email",half:1},
+  {id:"links",l:"لينكات الصفحات والموقع",type:"textarea",ph:"فيسبوك، إنستجرام، تيك توك، الموقع..."}
+ ]},
+ {t:"عن الشركة", s:"عايزين نفهم بتقدموا إيه وإيه اللي بيميزكم.", f:[
+  {id:"services",l:"الخدمات اللي بتقدموها",type:"check",req:1,other:1,o:["تصميم داخلي","تنفيذ وتشطيبات","فرش وأثاث","مطابخ ودريسنج","ديكور تجاري (محلات، كافيهات)","لاندسكيب","استشارات وزيارات"]},
+  {id:"sector",l:"نوع المشاريع",type:"check",o:["سكني","تجاري","إداري","طبي (عيادات ومراكز)","فندقي ومطاعم"]},
+  {id:"areas",l:"بتشتغلوا في أنهي مناطق؟",type:"text",ph:"مثال: دمياط، دمياط الجديدة، المنصورة، القاهرة"},
+  {id:"years",l:"سنين الخبرة",type:"radio",half:1,o:["أقل من سنتين","2 - 5 سنين","5 - 10 سنين","أكتر من 10"]},
+  {id:"team",l:"حجم الفريق",type:"radio",half:1,o:["أقل من 5","5 - 15","15 - 30","أكتر من 30"]},
+  {id:"usp",l:"إيه اللي بيميزكم عن المنافسين؟",type:"textarea",req:1,ph:"السعر، الجودة، الالتزام بالمواعيد، ستايل معين، ضمان..."},
+  {id:"competitors",l:"أكبر منافسين ليكم",type:"textarea",ph:"أسماء أو لينكات صفحات"}
+ ]},
+ {t:"البزنس موديل", s:"الجزء ده بيحدد نسوّق لإيه وبكام نقدر نجيب العميل.", f:[
+  {id:"revenue",l:"الدخل الأساسي بييجي منين؟",type:"check",req:1,other:1,o:["رسوم التصميم","تنفيذ المشاريع","بيع أثاث وخامات","عمولات من موردين","عقود صيانة"]},
+  {id:"pricing",l:"طريقة التسعير",type:"radio",req:1,other:1,o:["بالمتر","باكدجات ثابتة","تسعير لكل مشروع"]},
+  {id:"topService",l:"أنهي خدمة فيها أعلى ربح؟",type:"text",hint:"دي غالبًا اللي هنركز عليها في الإعلانات"},
+  {id:"avgValue",l:"متوسط قيمة المشروع الواحد",type:"radio",req:1,o:["أقل من 100 ألف","100 - 300 ألف","300 - 700 ألف","700 ألف - 1.5 مليون","أكتر من 1.5 مليون"]},
+  {id:"margin",l:"هامش الربح التقريبي",type:"radio",o:["أقل من 15%","15 - 25%","25 - 40%","أكتر من 40%","مش عايز أحدد"],hint:"سري، بنستخدمه بس عشان نحسب العائد على الإعلانات"},
+  {id:"execution",l:"التنفيذ بيتم إزاي؟",type:"radio",o:["فريق داخلي","مقاولين من بره","الاتنين"]},
+  {id:"capacity",l:"تقدروا تاخدوا كام مشروع في الشهر؟",type:"text",half:1,ph:"مثال: 4 - 6 مشاريع"},
+  {id:"duration",l:"متوسط مدة تنفيذ المشروع",type:"text",half:1,ph:"مثال: شهرين"},
+  {id:"payment",l:"نظام الدفع",type:"radio",other:1,o:["مقدم وباقي عند التسليم","دفعات على مراحل","تقسيط"]},
+  {id:"partners",l:"في شراكات مع مطورين عقاريين أو معارض أو مقاولين؟",type:"textarea"}
+ ]},
+ {t:"العملاء ورحلة البيع", s:"مين العميل، بيجيلكم منين، وبياخد قد إيه عشان يقرر.", f:[
+  {id:"ideal",l:"العميل المثالي ليكم",type:"check",req:1,other:1,o:["عرسان وأزواج جداد","أصحاب شقق جديدة","أصحاب فيلات","مطاعم وكافيهات","عيادات ومراكز طبية","شركات ومكاتب","مستثمرين عقاريين"]},
+  {id:"tier",l:"الشريحة السعرية اللي بتستهدفوها",type:"radio",o:["اقتصادية","متوسطة","فوق المتوسطة","لاكشري"]},
+  {id:"sources",l:"العملاء الحاليين بيجولكم منين؟",type:"check",other:1,o:["ترشيحات","فيسبوك","إنستجرام","تيك توك","جوجل","معارض","يافطة أو معرض الشركة"]},
+  {id:"cycle",l:"من أول سؤال لحد التعاقد بياخد قد إيه؟",type:"radio",o:["أقل من أسبوع","1 - 4 أسابيع","1 - 3 شهور","أكتر من 3 شهور"]},
+  {id:"conversion",l:"من كل 10 استفسارات، كام واحد بيتعاقد تقريبًا؟",type:"text",half:1},
+  {id:"visit",l:"في معاينة أو تصميم مبدئي مجاني؟",type:"radio",half:1,o:["أيوه مجاني","بمقابل","لأ"]},
+  {id:"repeat",l:"العميل بيرجع أو بيرشح حد؟",type:"radio",o:["كتير","أحيانًا","نادرًا"]},
+  {id:"objections",l:"أكتر اعتراضات بتسمعوها من العملاء",type:"textarea",ph:"مثال: السعر عالي، المدة طويلة، خايف من التنفيذ"}
+ ]},
+ {t:"الماركتينج الحالي", s:"عشان نعرف نبدأ منين.", f:[
+  {id:"platforms",l:"المنصات اللي شغالة دلوقتي",type:"check",o:["فيسبوك","إنستجرام","تيك توك","يوتيوب","موقع إلكتروني","Google Business","مفيش"]},
+  {id:"manager",l:"مين ماسك السوشيال دلوقتي؟",type:"radio",o:["حد من الشركة","فريلانسر","وكالة","محدش"]},
+  {id:"ads",l:"جربتوا إعلانات ممولة قبل كده؟",type:"radio",req:1,o:["أيوه ونجحت","أيوه ومنفعتش","لأ"]},
+  {id:"adsNotes",l:"لو جربتوا: صرفتوا قد إيه وإيه اللي حصل؟",type:"textarea"},
+  {id:"content",l:"عندكم صور وفيديوهات حقيقية لمشاريع خلصت؟",type:"radio",req:1,o:["كتير وبجودة كويسة","قليل","موبايل بس","مفيش"]},
+  {id:"shoot",l:"ينفع نصوّر في المواقع أثناء وبعد التنفيذ؟",type:"radio",o:["أيوه","حسب العميل","لأ"]},
+  {id:"identity",l:"الهوية البصرية",type:"radio",o:["عندنا لوجو وهوية كاملة","لوجو بس","محتاجين براندنج"]},
+  {id:"replies",l:"مين بيرد على الرسايل والاستفسارات؟ وبيرد في قد إيه؟",type:"text",req:1},
+  {id:"crm",l:"بتسجلوا العملاء والاستفسارات فين؟",type:"radio",o:["شيت إكسل","سيستم CRM","ورق","مش بنسجل"]}
+ ]},
+ {t:"الأهداف والميزانية", s:"آخر خطوة قبل المراجعة.", f:[
+  {id:"goals",l:"عايزين إيه من الماركتينج؟",type:"check",req:1,other:1,o:["استفسارات وعملاء أكتر","براند معروف وثقة","دخول شريحة أغلى","افتتاح فرع أو خدمة جديدة","مبيعات أثاث أونلاين"]},
+  {id:"kpi",l:"إمتى هتقولوا إن الشغل نجح؟",type:"text",ph:"مثال: 40 استفسار في الشهر و3 تعاقدات"},
+  {id:"season",l:"في مواسم الشغل بيزيد فيها؟",type:"text",ph:"مثال: قبل الصيف، مواسم الجواز"},
+  {id:"mgmtBudget",l:"ميزانية إدارة الماركتينج شهريًا (جنيه)",type:"radio",req:1,o:["أقل من 10 آلاف","10 - 20 ألف","20 - 35 ألف","أكتر من 35 ألف","محتاجين اقتراح"]},
+  {id:"adBudget",l:"ميزانية الإعلانات الممولة شهريًا (جنيه)",type:"radio",req:1,o:["أقل من 10 آلاف","10 - 25 ألف","25 - 50 ألف","أكتر من 50 ألف","محتاجين اقتراح"]},
+  {id:"start",l:"عايزين تبدأوا إمتى؟",type:"date",half:1},
+  {id:"contact",l:"مين المسؤول عن التواصل والموافقات؟",type:"text",half:1},
+  {id:"notes",l:"أي حاجة تانية تحبوا نعرفها",type:"textarea"}
+ ]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>Number(n).toLocaleString("ar-EG");
+const KEY="signup-marketing-brief";
+const total=STEPS.length+1;
+let cur=0;
+
+function fieldHTML(f){
+  const r=f.req?'<span class="req">*</span>':'<span class="optl">(اختياري)</span>';
+  const h=f.hint?`<span class="hint">${f.hint}</span>`:"";
+  let inner;
+  if(f.type==="radio"||f.type==="check"){
+    const t=f.type==="radio"?"radio":"checkbox";
+    const opts=f.other?[...f.o,"أخرى"]:f.o;
+    inner=`<div class="lbl">${f.l}${r}${h}</div><div class="choice-grid" role="group">`+
+      opts.map((o,i)=>`<label class="choice"><input type="${t}" name="${f.id}" value="${esc(o)}" id="${f.id}_${i}"><span>${o}</span></label>`).join("")+`</div>`+
+      (f.other?`<input type="text" class="other" name="${f.id}__other" placeholder="لو اخترت أخرى، اكتبها هنا" aria-label="${f.l} - أخرى">`:"");
+  }else if(f.type==="textarea"){
+    inner=`<label for="${f.id}">${f.l}${r}${h}</label><textarea id="${f.id}" name="${f.id}" placeholder="${f.ph||""}"></textarea>`;
+  }else{
+    const ltr=(f.type==="tel"||f.type==="email")?' dir="ltr"':"";
+    inner=`<label for="${f.id}">${f.l}${r}${h}</label><input type="${f.type}" id="${f.id}" name="${f.id}" placeholder="${f.ph||""}"${ltr}${f.type==="tel"?' inputmode="tel"':""}>`;
+  }
+  return `<div class="f" data-id="${f.id}">${inner}<div class="msg">الخانة دي مطلوبة</div></div>`;
+}
+
+function stepHTML(st,i){
+  let body="",buf=[];
+  const flush=()=>{if(buf.length){body+=`<div class="grid2">${buf.join("")}</div>`;buf=[]}};
+  st.f.forEach(f=>{if(f.half){buf.push(fieldHTML(f));if(buf.length===2)flush()}else{flush();body+=fieldHTML(f)}});
+  flush();
+  return `<section class="step"><div class="card-head"><div class="kicker">الخطوة ${ar(i+1)} من ${ar(total)}</div><h2>${st.t}</h2><p>${st.s}</p></div><div class="card-body">${body}</div></section>`;
+}
+
+$("#steps").innerHTML=STEPS.map(stepHTML).join("");
+$("#revKicker").textContent=`الخطوة ${ar(total)} من ${ar(total)}`;
+const sections=[...document.querySelectorAll(".step")];
+$("#rail").innerHTML=[...STEPS.map(s=>s.t),"مراجعة وإرسال"].map((t,i)=>`<button type="button" class="step-item" data-go="${i}"><span class="step-num">${ar(i+1)}</span><span class="step-label">${t}</span></button>`).join("");
+const d=new Date();
+$("#date").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+function val(f){
+  const form=$("#brief");
+  if(f.type==="check"||f.type==="radio"){
+    let v=[...form.querySelectorAll(`input[name="${f.id}"]:checked`)].map(i=>i.value);
+    const o=form.querySelector(`[name="${f.id}__other"]`);
+    if(o&&v.includes("أخرى")){v=v.filter(x=>x!=="أخرى");if(o.value.trim())v.push(o.value.trim())}
+    return v.join("، ");
+  }
+  return (form.querySelector(`[name="${f.id}"]`).value||"").trim();
+}
+
+function validate(i,scroll=true){
+  if(i>=STEPS.length)return true;
+  let ok=true,first=null;
+  STEPS[i].f.forEach(f=>{
+    const box=document.querySelector(`.f[data-id="${f.id}"]`);
+    const v=val(f);
+    let bad=!!(f.req&&!v);
+    if(!bad&&f.type==="email"&&v&&!/^\S+@\S+\.\S+$/.test(v))bad=true;
+    box.classList.toggle("err",bad);
+    if(bad){ok=false;first=first||box}
+  });
+  if(first&&scroll)first.scrollIntoView({behavior:"smooth",block:"center"});
+  return ok;
+}
+
+function show(i,scroll=true){
+  cur=i;
+  sections.forEach((s,k)=>s.classList.toggle("on",k===i));
+  [...$("#rail").children].forEach((b,k)=>{b.className="step-item"+(k===i?" active":k<i?" past":"")});
+  $("#mbar").style.width=((i+1)/total*100)+"%";
+  $("#prevBtn").disabled=i===0;
+  $("#nextBtn").style.display=i===total-1?"none":"";
+  $("#nextBtn").textContent=i===total-2?"مراجعة الإجابات":"التالي";
+  if(i===total-1)renderSummary();
+  if(scroll)$("#formCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function go(i){
+  if(i<=cur){show(i);return}
+  for(let k=cur;k<i;k++){if(!validate(k)){show(k);validate(k);return}}
+  show(i);
+}
+
+function collect(){
+  const data={"وقت الإرسال":new Date().toLocaleString("ar-EG")};
+  STEPS.forEach(st=>st.f.forEach(f=>{data[f.l]=val(f)}));
+  return data;
+}
+
+function summaryText(){
+  let t="بريف الماركتينج — Sign up\n";
+  STEPS.forEach(st=>{
+    const lines=st.f.map(f=>{const v=val(f);return v?`• ${f.l}: ${v}`:""}).filter(Boolean);
+    if(lines.length)t+=`\n*${st.t}*\n`+lines.join("\n")+"\n";
+  });
+  return t;
+}
+
+function renderSummary(){
+  $("#summary").innerHTML=STEPS.map((st,i)=>{
+    const rows=st.f.map(f=>{const v=val(f);return v?`<div class="sum-row"><b>${f.l}</b><span>${esc(v)}</span></div>`:""}).join("");
+    return `<div class="sum-sec"><h3>${st.t}<button type="button" data-go="${i}">تعديل</button></h3>${rows||'<div class="sum-row"><span>مفيش إجابات</span></div>'}</div>`;
+  }).join("");
+  $("#waBtn").href=(WHATSAPP?`https://wa.me/${WHATSAPP}`:"https://wa.me/")+"?text="+encodeURIComponent(summaryText());
+}
+
+function save(){
+  try{const o={};new FormData($("#brief")).forEach((v,k)=>{o[k]=k in o?[].concat(o[k],v):v});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function restore(){
+  try{
+    const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o)return;
+    Object.entries(o).forEach(([k,v])=>{
+      const vals=[].concat(v);
+      document.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{
+        if(el.type==="radio"||el.type==="checkbox")el.checked=vals.includes(el.value);else el.value=vals[0];
+      });
+    });
+  }catch(e){}
+}
+
+$("#brief").addEventListener("input",e=>{
+  const box=e.target.closest(".f");if(box)box.classList.remove("err");
+  if(e.target.classList.contains("other")&&e.target.value){const o=box.querySelector('input[value="أخرى"]');if(o)o.checked=true}
+  save();
+});
+$("#brief").addEventListener("submit",e=>e.preventDefault());
+$("#nextBtn").addEventListener("click",()=>{if(validate(cur))show(cur+1)});
+$("#prevBtn").addEventListener("click",()=>show(cur-1));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+
+$("#copyBtn").addEventListener("click",async()=>{
+  const b=$("#copyBtn");
+  try{await navigator.clipboard.writeText(summaryText());b.textContent="✓ اتنسخ"}catch(e){b.textContent="النسخ مش متاح"}
+  setTimeout(()=>b.textContent="نسخ الملخص",2000);
+});
+
+$("#sendBtn").addEventListener("click",async()=>{
+  for(let i=0;i<STEPS.length;i++){if(!validate(i,false)){show(i);setTimeout(()=>validate(i),300);return}}
+  const msg=$("#sendMsg"),btn=$("#sendBtn");
+  if(!SCRIPT_URL){msg.className="sendmsg bad";msg.textContent="الإرسال لسه مش متوصل. ابعت الملخص على واتساب أو انسخه.";return}
+  btn.disabled=true;btn.textContent="جاري الإرسال...";msg.textContent="";
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(collect())});
+    try{localStorage.removeItem(KEY)}catch(e){}
+    $("#formCard").style.display="none";$("#navCard").style.display="none";
+    $(".rail").style.visibility="hidden";$("#doneBox").classList.add("on");
+    $("#doneBox").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){
+    btn.disabled=false;btn.textContent="إرسال البريف";
+    msg.className="sendmsg bad";msg.textContent="حصلت مشكلة في الإرسال. جرب تاني أو ابعته على واتساب.";
+  }
+});
+
+restore();
+show(0,false);
+}
+</script>
+</body>
+</html>
